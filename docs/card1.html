@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Śnieżna noc · Świąteczna Poczta WSB</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .stage { background: linear-gradient(#050c1a 0%, #0c2342 45%, #1a4a78 80%, #2d6499 100%); color: #eef6ff; }
+  .moon { position:absolute; top:9%; right:13%; width:72px; height:72px; border-radius:50%;
+    background: radial-gradient(circle at 36% 34%, #fffdf0, #f3e4a8 70%, #e8d282);
+    box-shadow: 0 0 50px 14px rgba(255,248,205,.16), 0 0 110px 44px rgba(255,248,205,.07); z-index:1; }
+  .star { position:absolute; background:#fff; border-radius:50%; animation: tw 3.4s infinite alternate; z-index:1; }
+  @keyframes tw { 0%{opacity:.12; transform:scale(.6)} 100%{opacity:.95; transform:scale(1.25)} }
+  .aurora { position:absolute; inset:0 0 40% 0; z-index:0; opacity:.14;
+    background: radial-gradient(ellipse 60% 40% at 30% 30%, #4ad6c0, transparent 70%),
+                radial-gradient(ellipse 50% 35% at 70% 20%, #7a6ad6, transparent 70%); }
+  .hills { position:absolute; bottom:0; left:0; right:0; z-index:3; }
+  .stage h1 { text-shadow: 0 3px 28px rgba(0,0,0,.55); }
+  .stage .text { justify-content:flex-start; padding-top:10%; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html"><span class="arrow">←</span> Wszystkie szablony</a>
+
+<div class="layout">
+  <div class="stage">
+    <div class="aurora"></div>
+    <div class="moon"></div>
+
+    <div class="star" style="width:3px;height:3px;top:9%;left:8%"></div>
+    <div class="star" style="width:2px;height:2px;top:5%;left:26%;animation-delay:.5s"></div>
+    <div class="star" style="width:3px;height:3px;top:16%;left:44%;animation-delay:1s"></div>
+    <div class="star" style="width:2px;height:2px;top:7%;left:58%;animation-delay:.3s"></div>
+    <div class="star" style="width:2.5px;height:2.5px;top:23%;left:19%;animation-delay:1.4s"></div>
+    <div class="star" style="width:2px;height:2px;top:14%;left:88%;animation-delay:.8s"></div>
+    <div class="star" style="width:3px;height:3px;top:30%;left:36%;animation-delay:1.9s"></div>
+    <div class="star" style="width:2px;height:2px;top:26%;left:72%;animation-delay:.6s"></div>
+    <div class="star" style="width:2px;height:2px;top:35%;left:12%;animation-delay:2.3s"></div>
+
+    <!-- Las i zaspy -->
+    <svg class="hills" viewBox="0 0 800 260" preserveAspectRatio="none" style="height:44%">
+      <!-- dalszy las -->
+      <g fill="#0a1c33" opacity=".85">
+        <polygon points="40,150 58,88 76,150"/><polygon points="80,150 104,70 128,150"/>
+        <polygon points="130,150 146,100 162,150"/><polygon points="180,150 206,62 232,150"/>
+        <polygon points="240,150 256,104 272,150"/><polygon points="300,150 322,78 344,150"/>
+        <polygon points="560,150 582,80 604,150"/><polygon points="620,150 640,96 660,150"/>
+        <polygon points="680,150 706,66 732,150"/><polygon points="740,150 758,104 776,150"/>
+      </g>
+      <!-- zaspy -->
+      <path d="M0,260 L0,170 Q120,138 260,162 Q400,132 540,158 Q670,134 800,164 L800,260 Z" fill="#cfe0f2"/>
+      <path d="M0,260 L0,206 Q160,180 320,202 Q480,178 640,200 Q730,190 800,206 L800,260 Z" fill="#e8f1fb"/>
+      <path d="M0,260 L0,236 Q200,218 420,234 Q620,224 800,238 L800,260 Z" fill="#f7fbff"/>
+    </svg>
+
+    <div class="text">
+      <div class="greet" id="greetPreview"></div>
+      <h1 id="titlePreview"></h1>
+      <div class="sub">Studenci WSB</div>
+      <div class="divider"></div>
+      <p class="msg" id="msgPreview"></p>
+    </div>
+    <canvas class="snow" id="snow"></canvas>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script src="link.js"></script>
+<script src="music.js"></script>
+<script src="shared.js"></script>
+<script>
+  startSnow(document.getElementById('snow'), 160);
+  initCard({
+    id: 'sniezna-noc',
+    defaultTitle: 'Wesołych Świąt',
+    defaultMessage: 'Spokojnych Świąt, odpoczynku od zaliczeń\ni udanego Nowego Roku!',
+  });
+</script>
+</body>
+</html>

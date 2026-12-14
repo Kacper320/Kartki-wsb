@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bałwanek · Świąteczna Poczta WSB</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .stage { background: linear-gradient(#10203c 0%, #1e3f68 38%, #39699c 68%, #6b9bc8 100%); color: #f2f8ff; }
+
+  .snowman { position:absolute; bottom:7%; left:12%; height:72%; z-index:4; }
+  .snowman svg { height:100%; width:auto; display:block; filter: drop-shadow(0 10px 22px rgba(0,0,0,.3)); }
+  .scarf-end { animation: sway 3s ease-in-out infinite alternate; transform-origin: 98px 86px; }
+  @keyframes sway { 0%{transform:rotate(-5deg)} 100%{transform:rotate(7deg)} }
+
+  .hills { position:absolute; bottom:0; left:0; right:0; z-index:3; }
+  .backtrees { position:absolute; bottom:22%; right:4%; width:38%; z-index:2; opacity:.5; }
+  .backtrees svg { width:100%; height:auto; display:block; }
+
+  .stage .text { align-items:flex-end; text-align:right; padding-right:7%; padding-left:42%; justify-content:flex-start; padding-top:9%; }
+  .stage h1 { text-shadow: 0 3px 22px rgba(0,0,0,.45); }
+  .stage .divider { margin-right:0; margin-left:auto; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html"><span class="arrow">←</span> Wszystkie szablony</a>
+
+<div class="layout">
+  <div class="stage">
+    <!-- las w tle -->
+    <div class="backtrees">
+      <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#16314f">
+          <polygon points="30,120 48,52 66,120"/><polygon points="72,120 96,34 120,120"/>
+          <polygon points="126,120 142,62 158,120"/><polygon points="170,120 196,28 222,120"/>
+          <polygon points="230,120 248,58 266,120"/>
+        </g>
+        <g fill="#dceafa" opacity=".6">
+          <polygon points="48,52 40,78 56,78"/><polygon points="96,34 85,66 107,66"/>
+          <polygon points="142,62 135,84 149,84"/><polygon points="196,28 184,62 208,62"/>
+          <polygon points="248,58 241,80 255,80"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Bałwan -->
+    <div class="snowman">
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ball" cx="0.36" cy="0.3">
+            <stop offset="0%"  stop-color="#ffffff"/>
+            <stop offset="62%" stop-color="#f1f6fd"/>
+            <stop offset="100%" stop-color="#cfddef"/>
+          </radialGradient>
+        </defs>
+
+        <!-- ręce z gałęzi (za kulami) -->
+        <g stroke="#6b4a24" stroke-linecap="round" fill="none">
+          <path d="M62,160 L22,132" stroke-width="4.5"/>
+          <path d="M30,138 L14,124" stroke-width="3"/>
+          <path d="M28,140 L18,150" stroke-width="3"/>
+          <path d="M138,160 L180,128" stroke-width="4.5"/>
+          <path d="M172,133 L188,118" stroke-width="3"/>
+          <path d="M170,135 L184,144" stroke-width="3"/>
+        </g>
+
+        <!-- kule -->
+        <circle cx="100" cy="238" r="56" fill="url(#ball)"/>
+        <circle cx="100" cy="162" r="42" fill="url(#ball)"/>
+        <circle cx="100" cy="98"  r="31" fill="url(#ball)"/>
+
+        <!-- guziki -->
+        <circle cx="100" cy="142" r="4" fill="#2f2a26"/>
+        <circle cx="100" cy="162" r="4" fill="#2f2a26"/>
+        <circle cx="100" cy="182" r="4" fill="#2f2a26"/>
+
+        <!-- twarz -->
+        <circle cx="90"  cy="92" r="3.6" fill="#2f2a26"/>
+        <circle cx="110" cy="92" r="3.6" fill="#2f2a26"/>
+        <circle cx="91.2" cy="90.8" r="1.1" fill="#fff"/>
+        <circle cx="111.2" cy="90.8" r="1.1" fill="#fff"/>
+        <!-- marchewka -->
+        <polygon points="100,99 130,105 100,108" fill="#e8822c"/>
+        <polygon points="100,99 130,105 118,103.5" fill="#f29a4a"/>
+        <!-- uśmiech z kamyków -->
+        <g fill="#2f2a26">
+          <circle cx="86" cy="106" r="1.7"/><circle cx="92" cy="110" r="1.7"/>
+          <circle cx="100" cy="112" r="1.7"/><circle cx="108" cy="110" r="1.7"/>
+          <circle cx="114" cy="106" r="1.7"/>
+        </g>
+        <!-- rumieńce -->
+        <ellipse cx="80" cy="102" rx="6" ry="4" fill="#f09a9a" opacity=".45"/>
+        <ellipse cx="120" cy="102" rx="6" ry="4" fill="#f09a9a" opacity=".45"/>
+
+        <!-- szalik -->
+        <path d="M70,118 Q100,132 130,118 L130,128 Q100,142 70,128 Z" fill="#c0392b"/>
+        <path d="M70,118 Q100,132 130,118 L130,122 Q100,136 70,122 Z" fill="#d9503f"/>
+        <g class="scarf-end">
+          <path d="M116,126 L132,126 L136,166 L122,170 Z" fill="#c0392b"/>
+          <path d="M122,142 L134,141 L134.6,148 L122.8,149 Z" fill="#a8311f"/>
+          <path d="M123,158 L135,157 L135.4,163 L123.6,164 Z" fill="#a8311f"/>
+        </g>
+
+        <!-- cylinder -->
+        <rect x="74" y="42" width="52" height="30" rx="2" fill="#262220"/>
+        <rect x="74" y="42" width="52" height="30" rx="2" fill="url(#ball)" opacity=".07"/>
+        <rect x="64" y="68" width="72" height="7" rx="3" fill="#302b28"/>
+        <rect x="74" y="62" width="52" height="8" fill="#b8302a"/>
+        <!-- ostrokrzew przy kapeluszu -->
+        <ellipse cx="120" cy="60" rx="8" ry="4" fill="#24703f" transform="rotate(-18 120 60)"/>
+        <circle cx="127" cy="60" r="2.6" fill="#e04a3a"/>
+        <!-- śnieg na rondzie -->
+        <rect x="64" y="68" width="72" height="2.5" rx="1" fill="#eaf2fd" opacity=".55"/>
+      </svg>
+    </div>
+
+    <!-- zaspy -->
+    <svg class="hills" viewBox="0 0 800 220" preserveAspectRatio="none" style="height:34%">
+      <path d="M0,220 L0,128 Q140,96 300,122 Q460,92 620,118 Q720,106 800,124 L800,220 Z" fill="#cfe0f4"/>
+      <path d="M0,220 L0,170 Q180,146 400,166 Q600,144 800,166 L800,220 Z" fill="#e7f0fb"/>
+      <path d="M0,220 L0,200 Q240,184 500,198 L800,192 L800,220 Z" fill="#f8fbff"/>
+    </svg>
+
+    <div class="text">
+      <div class="greet" id="greetPreview"></div>
+      <h1 id="titlePreview"></h1>
+      <div class="sub">Pozdrowienia od WSB</div>
+      <div class="divider"></div>
+      <p class="msg" id="msgPreview"></p>
+    </div>
+    <canvas class="snow" id="snow"></canvas>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script src="link.js"></script>
+<script src="music.js"></script>
+<script src="shared.js"></script>
+<script>
+  startSnow(document.getElementById('snow'), 130);
+  initCard({
+    id: 'balwanek',
+    defaultTitle: 'Wesołych Świąt!',
+    defaultMessage: 'Śnieżnych, radosnych Świąt\ni fantastycznego Nowego Roku!',
+  });
+</script>
+</body>
+</html>

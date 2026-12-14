@@ -1,0 +1,8 @@
+{
+  "name": "kartki-wsb",
+  "version": "4.0.0",
+  "description": "Świąteczna Poczta WSB — kartki świąteczne wysyłane linkiem",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

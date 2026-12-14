@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prezenty · Świąteczna Poczta WSB</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .stage { background: linear-gradient(155deg, #1d0f33 0%, #3d1a5e 45%, #5a2470 72%, #2a1240 100%); color: #f6f0ff; }
+
+  .floor { position:absolute; bottom:0; left:0; right:0; height:26%; z-index:2;
+    background: linear-gradient(to bottom, rgba(255,255,255,.05), rgba(255,255,255,.14));
+    border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
+
+  .gifts { position:absolute; bottom:7%; left:50%; transform:translateX(-50%); z-index:4;
+    display:flex; align-items:flex-end; gap:17px; }
+  .gift { position:relative; border-radius:5px; box-shadow: 0 8px 20px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.18); }
+  .gift .vr { position:absolute; top:0; bottom:0; left:50%; width:7px; transform:translateX(-50%); }
+  .gift .hr { position:absolute; left:0; right:0; top:46%; height:7px; }
+  .gift .bow { position:absolute; top:-11px; left:50%; transform:translateX(-50%); width:32px; height:17px; }
+  .gift .bow i { position:absolute; top:0; width:14px; height:17px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; }
+  .gift .bow i:first-child { left:0; transform:rotate(-22deg); }
+  .gift .bow i:last-child  { right:0; transform:rotate(22deg); }
+  .gift .bow b { position:absolute; top:5px; left:50%; transform:translateX(-50%); width:9px; height:9px; border-radius:50%; }
+
+  .sparkle { position:absolute; border-radius:50%; background:#ffd87a; animation: sp 2.6s infinite ease-in-out; z-index:3; }
+  @keyframes sp { 0%,100%{opacity:0; transform:scale(.2)} 50%{opacity:1; transform:scale(1.4)} }
+
+  .stage .text { justify-content:flex-start; padding-top:8%; }
+  .stage h1 { text-shadow: 0 3px 24px rgba(0,0,0,.45); }
+  .stage .divider { background:#ffd87a; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html"><span class="arrow">←</span> Wszystkie szablony</a>
+
+<div class="layout">
+  <div class="stage">
+    <div class="floor"></div>
+
+    <div class="sparkle" style="width:4px;height:4px;top:18%;left:13%;animation-delay:0s"></div>
+    <div class="sparkle" style="width:3px;height:3px;top:28%;left:72%;animation-delay:.5s"></div>
+    <div class="sparkle" style="width:5px;height:5px;top:13%;left:44%;animation-delay:1s"></div>
+    <div class="sparkle" style="width:3px;height:3px;top:38%;left:24%;animation-delay:1.5s"></div>
+    <div class="sparkle" style="width:4px;height:4px;top:22%;left:86%;animation-delay:.3s"></div>
+    <div class="sparkle" style="width:3px;height:3px;top:46%;left:58%;animation-delay:1.9s"></div>
+    <div class="sparkle" style="width:4px;height:4px;top:33%;left:8%;animation-delay:2.3s"></div>
+    <div class="sparkle" style="width:3px;height:3px;top:50%;left:90%;animation-delay:.8s"></div>
+
+    <div class="gifts">
+      <!-- mały niebieski -->
+      <div class="gift" style="width:72px;height:66px;background:linear-gradient(145deg,#4aa3e0,#2176b8)">
+        <div class="vr" style="background:#ffd87a"></div><div class="hr" style="background:#ffd87a"></div>
+        <div class="bow"><i style="background:#ffd87a"></i><i style="background:#ffd87a"></i><b style="background:#ffc34a"></b></div>
+      </div>
+      <!-- wysoki zielony -->
+      <div class="gift" style="width:68px;height:112px;background:linear-gradient(145deg,#3fb573,#22804d)">
+        <div class="vr" style="background:#fff"></div><div class="hr" style="background:#fff"></div>
+        <div class="bow"><i style="background:#fff"></i><i style="background:#fff"></i><b style="background:#eee"></b></div>
+      </div>
+      <!-- duży czerwony -->
+      <div class="gift" style="width:98px;height:90px;background:linear-gradient(145deg,#e8564a,#b8302a)">
+        <div class="vr" style="background:#ffd87a"></div><div class="hr" style="background:#ffd87a"></div>
+        <div class="bow"><i style="background:#ffd87a"></i><i style="background:#ffd87a"></i><b style="background:#ffc34a"></b></div>
+      </div>
+      <!-- średni złoty -->
+      <div class="gift" style="width:76px;height:76px;background:linear-gradient(145deg,#f2b94a,#d18f22)">
+        <div class="vr" style="background:#b8302a"></div><div class="hr" style="background:#b8302a"></div>
+        <div class="bow"><i style="background:#b8302a"></i><i style="background:#b8302a"></i><b style="background:#8e231e"></b></div>
+      </div>
+      <!-- wąski fioletowy -->
+      <div class="gift" style="width:62px;height:100px;background:linear-gradient(145deg,#a265d6,#6f33a8)">
+        <div class="vr" style="background:#3fb573"></div><div class="hr" style="background:#3fb573"></div>
+        <div class="bow"><i style="background:#3fb573"></i><i style="background:#3fb573"></i><b style="background:#2f9459"></b></div>
+      </div>
+    </div>
+
+    <div class="text">
+      <div class="greet" id="greetPreview"></div>
+      <h1 id="titlePreview"></h1>
+      <div class="sub">Paczka od studentów WSB</div>
+      <div class="divider"></div>
+      <p class="msg" id="msgPreview"></p>
+    </div>
+    <canvas class="snow" id="snow"></canvas>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script src="link.js"></script>
+<script src="music.js"></script>
+<script src="shared.js"></script>
+<script>
+  startSnow(document.getElementById('snow'), 55);
+  initCard({
+    id: 'prezenty',
+    defaultTitle: 'Same dobre\nniespodzianki!',
+    defaultMessage: 'Niech Mikołaj przywiezie Ci same piątki\ni święty spokój przed sesją!',
+  });
+</script>
+</body>
+</html>

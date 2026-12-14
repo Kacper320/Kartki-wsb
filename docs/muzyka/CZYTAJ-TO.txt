@@ -1,0 +1,17 @@
+Folder na własne piosenki
+=========================
+
+Wrzuć tutaj pliki .mp3, .ogg, .wav lub .m4a, a pojawią się
+automatycznie na liście "Muzyka" w panelu każdej kartki.
+
+Nazwa pliku = nazwa utworu na liście.
+Po dodaniu plików odśwież stronę (F5).
+
+Uwaga: komercyjne piosenki świąteczne są chronione prawem autorskim.
+Wgrywaj tylko pliki, do których masz prawa (własne nagrania,
+utwory z domeny publicznej albo na wolnej licencji).
+
+Kolędy wbudowane w aplikację (Cicha noc, Wśród nocnej ciszy,
+Lulajże Jezuniu, O Tannenbaum, Jingle Bells, Deck the Halls) są
+tradycyjne i należą do domeny publicznej. Są odtwarzane syntezatorem
+Web Audio bezpośrednio w przeglądarce, więc nie wymagają żadnych plików.
